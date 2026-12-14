@@ -2,6 +2,8 @@
 
 Validated on 2026-12-13.
 
+These core and browser results cover version 0.1.0. Version 0.2.0 adds a Hebrew/English interface selector; the browser suite has not been rerun for that UI change.
+
 - Build: `npm run build` — passed.
 - Core behavior: `npm test` — 8 passed, 0 failed.
 - Chrome, mobile viewport 390 × 844: `node tests/browser.mjs` — 14 scenarios passed, 0 failed.

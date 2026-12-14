@@ -4,6 +4,7 @@ export const DEFAULTS = Object.freeze({
   words: ['Marvel', 'Avengers', 'Doomsday', 'MCU'],
   mode: 'cover',
   wholeWords: false,
+  language: 'auto',
 });
 
 export function normalizeText(value) {
@@ -33,6 +34,7 @@ export function normalizeSettings(value = {}) {
     words: cleanWords(Array.isArray(value.words) ? value.words : DEFAULTS.words),
     mode: ['cover', 'blur', 'remove'].includes(value.mode) ? value.mode : DEFAULTS.mode,
     wholeWords: value.wholeWords === true,
+    language: ['auto', 'he', 'en'].includes(value.language) ? value.language : DEFAULTS.language,
   };
 }
 

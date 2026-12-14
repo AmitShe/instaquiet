@@ -1,4 +1,5 @@
 import { findMatch, normalizeText } from './core.js';
+import { resolveLanguage, t } from './i18n.js';
 
 const OWNER_RESERVED = new Set(['p', 'reel', 'reels', 'explore', 'direct', 'accounts', 'stories', 'about', 'legal']);
 const CARD_SELECTOR = 'article, [role="article"]';
@@ -145,7 +146,7 @@ html[data-iq-boot] :is(main,[role="main"],[role="dialog"]) :is(article,[role="ar
 html[data-iq-shield] :is(main,[role="main"],[role="dialog"]) :is(article,[role="article"]):not([data-iq-reviewed]) {visibility:hidden!important}
 [data-iq-state="cover"],[data-iq-state="remove"]{display:none!important}
 [data-iq-state="blur"]{filter:blur(20px)!important;pointer-events:none!important;user-select:none!important}
-[data-iq-placeholder]{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;direction:rtl!important;margin:10px auto!important;padding:18px!important;max-width:630px!important;min-height:86px!important;background:#102325!important;border:1px solid #2e5655!important;border-radius:16px!important;color:#e6f7ee!important;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+[data-iq-placeholder]{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:10px auto!important;padding:18px!important;max-width:630px!important;min-height:86px!important;background:#102325!important;border:1px solid #2e5655!important;border-radius:16px!important;color:#e6f7ee!important;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
 [data-iq-placeholder] button{font:inherit!important;color:#b8f5c8!important;background:#203e3d!important;border:1px solid #3b6662!important;border-radius:10px!important;padding:9px 13px!important;cursor:pointer!important;white-space:nowrap!important}
 `;
 
@@ -174,24 +175,30 @@ export function createInstagramFilter({ doc = document, getSettings, onChange = 
     if (record) record.placeholder = null;
   }
 
-  function placeholderFor(card, record) {
-    if (record.placeholder?.isConnected) return;
-    const placeholder = doc.createElement('div');
-    placeholder.dataset.iqOwned = 'placeholder';
-    placeholder.dataset.iqPlaceholder = '';
-    const text = doc.createElement('span');
-    text.textContent = 'הפוסט הזה הוסתר לפי רשימת הסינון שלך';
-    const reveal = doc.createElement('button');
-    reveal.type = 'button';
-    reveal.textContent = 'הצג בכל זאת';
-    reveal.addEventListener('click', () => {
-      record.revealed = true;
-      clearState(card, record);
-      scan();
-    });
-    placeholder.append(text, reveal);
-    card.before(placeholder);
-    record.placeholder = placeholder;
+  function placeholderFor(card, record, settings) {
+    if (!record.placeholder?.isConnected) {
+      const placeholder = doc.createElement('div');
+      placeholder.dataset.iqOwned = 'placeholder';
+      placeholder.dataset.iqPlaceholder = '';
+      const text = doc.createElement('span');
+      text.dataset.iqPlaceholderText = '';
+      const reveal = doc.createElement('button');
+      reveal.type = 'button';
+      reveal.dataset.iqReveal = '';
+      reveal.addEventListener('click', () => {
+        record.revealed = true;
+        clearState(card, record);
+        scan();
+      });
+      placeholder.append(text, reveal);
+      card.before(placeholder);
+      record.placeholder = placeholder;
+    }
+    const language = resolveLanguage(settings.language, doc.documentElement?.lang, doc.defaultView?.navigator.language);
+    record.placeholder.lang = language;
+    record.placeholder.dir = language === 'he' ? 'rtl' : 'ltr';
+    record.placeholder.querySelector('[data-iq-placeholder-text]').textContent = t(language, 'mutedPost');
+    record.placeholder.querySelector('[data-iq-reveal]').textContent = t(language, 'reveal');
   }
 
   function scan() {
@@ -241,7 +248,7 @@ export function createInstagramFilter({ doc = document, getSettings, onChange = 
       if (settings.mode === 'remove') {
         if (record.placeholder) record.placeholder.remove();
         record.placeholder = null;
-      } else placeholderFor(card, record);
+      } else placeholderFor(card, record, settings);
     }
     next.pausedVideos = pausedVideos;
     if (JSON.stringify(stats) !== JSON.stringify(next)) { stats = next; onChange({ ...stats }); }

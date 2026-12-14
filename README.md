@@ -14,9 +14,9 @@ The easiest option is the ready-to-install [iPhone download](https://github.com/
 4. In iPhone Settings, open **Apps → Safari → Extensions → Userscripts**. Enable it and grant access to `instagram.com`. On older iOS versions, Safari may appear directly in Settings.
 5. Open `instagram.com` in **Safari**. If needed, open Safari's Extensions menu and select Userscripts so it discovers the script. Refresh Instagram.
 6. For a clear first check, disable Mutable on Instagram while you verify InstaQuiet.
-7. Open the small green InstaQuiet button near the lower-left corner, edit the phrases, and save. The controls are currently in Hebrew and use a right-to-left layout.
+7. Open the small green InstaQuiet button near the lower-left corner, edit the phrases, and save. The interface supports Hebrew and English. It follows Instagram's page language by default; choose a language in **Interface language** to override it. The layout switches between right-to-left and left-to-right automatically.
 
-The default list includes `Marvel`, `Avengers`, `Doomsday`, and `MCU`. Settings are saved locally by the Userscripts extension. The script has no account to sign into and does not need Node.js or a computer for normal use.
+The default list includes `Marvel`, `Avengers`, `Doomsday`, and `MCU`. Your keyword list and interface language are saved locally by the Userscripts extension. The script has no account to sign into and does not need Node.js or a computer for normal use.
 
 For official details on the host app and iPhone extensions, see the [Userscripts project](https://github.com/quoid/userscripts) and [Apple's iPhone extension guide](https://support.apple.com/guide/iphone/get-extensions-iphab0432bf6/ios).
 
@@ -106,7 +106,8 @@ See [TESTING.md](TESTING.md) for validation details and known test limits. The a
 
 - `src/core.js` — phrase matching, settings normalization, and import/export.
 - `src/instagram.js` — caption detection, whole-post filtering, dynamic feed handling, and restoration.
-- `src/ui.js` — the right-to-left settings panel, isolated with Shadow DOM.
+- `src/ui.js` — the settings panel, isolated with Shadow DOM and laid out for the selected language.
+- `src/i18n.js` — Hebrew and English interface strings and automatic language selection.
 - `src/storage.js` — Userscripts and WebExtension storage adapters.
 - `src/main.js` — startup and wiring.
 - `scripts/build.mjs` — builds the userscript and desktop extension.
