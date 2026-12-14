@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>InstaQuiet · בדיקת סינון הפיד</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#0c1318;color:#f0f2f2;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.top{max-width:600px;margin:auto;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263438}.wordmark{font-size:23px;font-weight:650;letter-spacing:-.8px;direction:ltr}.wordmark span{color:#baf0a9}.tag{color:#9cbbb2;border:1px solid #355148;border-radius:100px;padding:3px 10px;font-size:11px}.intro{max-width:600px;margin:auto;padding:23px 22px}.intro h1{font-size:28px;line-height:1.25;margin:6px 0 12px;letter-spacing:-1px}.intro p{font-size:13px;color:#abbcb6;max-width:400px;margin:0}.kicker{color:#b7e9a7;font-size:11px;letter-spacing:1px}.intro a{color:#c2f1ab}.toolbar{margin-top:17px;display:flex;gap:8px;flex-wrap:wrap}.toolbar button{font:12px inherit;background:#1c2a2e;color:#d5e3df;border:1px solid #385052;border-radius:10px;padding:9px 11px;min-height:42px;cursor:pointer}.feed{max-width:600px;margin:0 auto 120px;direction:ltr}article,.mobile-post{background:#0c1318;border-bottom:1px solid #2b373d;margin-bottom:15px}article>header,.mobile-post>header{display:flex;gap:10px;align-items:center;padding:13px 18px}.avatar{width:33px;height:33px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#d4f2c9;background:#26463d}a{color:inherit;text-decoration:none}.name{font-size:13px;font-weight:650}.meta{font-size:11px;color:#9aaba8}.picture{position:relative;background:#203d36;aspect-ratio:1.35;overflow:hidden}.picture img{width:100%;height:100%;display:block;object-fit:cover}.picture .badge{position:absolute;left:25px;top:24px;font-size:11px;letter-spacing:2px;color:#d7f3c6}.picture .picture-label{position:absolute;left:25px;bottom:24px;font-size:30px;line-height:1.05;font-weight:550;letter-spacing:-1px;color:#f3f7e9}.caption{padding:13px 18px;font-size:13px}.caption a:first-child{font-weight:650;margin-right:5px}.caption .taglink{color:#9ebef6}h1.post-caption{font-size:14px;font-weight:400;margin:0}.actions{padding:12px 18px 0;display:flex;gap:17px;color:#c7d9d0;font-size:22px}.timestamp{padding:0 18px 17px;font-size:11px;color:#7f9690}.comments{font-size:12px;color:#94a8a0;padding:0 18px;margin:0;list-style:none}.blank{padding:30px;text-align:center;color:#9fb4aa;font-size:13px}.nav{position:fixed;bottom:0;left:0;right:0;background:#101c20ed;border-top:1px solid #344541;display:flex;justify-content:space-evenly;padding:14px 16px max(16px,env(safe-area-inset-bottom));color:#b9cec3;font-size:18px}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  </style>
+  <script src="/demo/instaquiet.user.js" defer></script>
+</head>
+<body>
+  <div class="top"><div class="wordmark">insta<span>quiet</span></div><span class="tag">הדגמה מקומית</span></div>
+  <section class="intro">
+    <span class="kicker">פחות רעש, יותר בחירה</span>
+    <h1>מקום למה שרוצים לראות.</h1>
+    <p>פיד לדוגמה עם תיאורים מלאכותיים. פוסטים שמזכירים מילים מהרשימה מוסתרים בשלמותם. <a href="/install">מדריך התקנה לאייפון ←</a></p>
+    <div class="toolbar"><button id="append" type="button">הוסף פוסט בזמן גלילה</button><button id="delayed" type="button">טען תיאור באיחור</button><button id="recycle" type="button">החלף פוסט באותו מקום</button></div>
+  </section>
+  <main class="feed">
+    <article id="safe-post">
+      <header><div class="avatar">SA</div><div><a href="/slow.afternoons/" class="name">slow.afternoons</a><div class="meta">A little pause</div></div></header>
+      <div class="picture"><img width="600" height="450" alt="איור של גבעות ירוקות" src="/demo/hills.svg"><span class="badge">TAKE A BREATH</span><span class="picture-label">Some days,<br>less is plenty.</span></div>
+      <div class="actions" aria-label="Post actions"><button aria-label="Like" style="all:inherit;cursor:pointer">♡</button><span>♧</span><span>↗</span></div>
+      <div class="caption"><a href="/slow.afternoons/">slow.afternoons</a><span>A quiet walk outside. Nothing on the agenda. <a class="taglink" href="/explore/tags/nature/">#nature</a></span></div>
+      <div class="comments" data-testid="post-comments"><span>viewer: I watched Marvel yesterday.</span></div>
+      <div class="timestamp"><a href="/p/SAFE001/"><time datetime="2026-12-13">Today</time></a></div>
+    </article>
+    <article id="blocked-post">
+      <header><div class="avatar">FC</div><a href="/film.club/" class="name">film.club</a></header>
+      <div class="picture"><img width="600" height="450" alt="איור גאומטרי של כרטיסי קולנוע" src="/demo/cinema.svg"><span class="badge">MOVIE CLUB</span><span class="picture-label">A post you<br>can skip.</span></div>
+      <div class="caption"><a href="/film.club/">film.club</a><span>Doomsday Week begins. This is a synthetic test caption, with no plot details.</span></div>
+      <div class="timestamp"><a href="/p/FILTER001/"><time datetime="2026-12-13">Today</time></a></div>
+    </article>
+    <article id="hashtag-post">
+      <header><div class="avatar">ST</div><a href="/studio.notes/" class="name">studio.notes</a></header>
+      <div class="picture"><img width="600" height="450" alt="איור צבעוני לדוגמה" src="/demo/cinema.svg"></div>
+      <div class="caption"><a href="/studio.notes/">studio.notes</a><span>Another synthetic example. <a href="/explore/tags/marvel/" class="taglink">#marvel</a> <a href="/explore/tags/mcu/" class="taglink">#mcu</a></span></div>
+      <div class="timestamp"><a href="/p/TAGS001/"><time datetime="2026-12-13">Today</time></a></div>
+    </article>
+    <article id="safe-hebrew">
+      <header><div class="avatar">OR</div><a href="/or.garden/" class="name">or.garden</a></header>
+      <div class="picture"><img width="600" height="450" alt="גינה שלווה" src="/demo/hills.svg"><span class="picture-label">Room to grow.</span></div>
+      <div class="caption" dir="rtl"><a href="/or.garden/">or.garden</a><span>קפה בגינה, אור של אחר הצהריים וקצת שקט.</span></div>
+      <div class="timestamp"><a href="/p/HEBREW001/"><time datetime="2026-12-13">היום</time></a></div>
+    </article>
+  </main>
+  <nav class="nav" aria-label="Demo navigation"><span>⌂</span><span>⌕</span><span>▣</span><span>◉</span></nav>
+  <script>
+    let count=0;
+    const feed=document.querySelector('main');
+    function post(id,caption){const card=document.createElement('article');card.id=id;card.innerHTML='<header><div class="avatar">NEW</div><a href="/new.posts/">new.posts</a></header><div class="picture"><img width="600" height="450" src="/demo/cinema.svg" alt="תמונת בדיקה"></div><div class="caption"><a href="/new.posts/">new.posts</a><span class="caption-text"></span></div><div class="timestamp"><a href="/p/'+id+'/"><time>Now</time></a></div>';card.querySelector('.caption-text').textContent=caption;return card;}
+    document.querySelector('#append').onclick=()=>{feed.append(post('dynamic-'+(++count),'An Avengers test post added after page load.'));};
+    document.querySelector('#delayed').onclick=()=>{const card=post('delayed-'+(++count),'');feed.append(card);setTimeout(()=>{card.querySelector('.caption-text').textContent='Marvel caption arrived later.';},1900);};
+    document.querySelector('#recycle').onclick=()=>{const card=document.querySelector('#safe-post');card.querySelector('.caption span').textContent='Avengers: a new post now occupies this card.';card.querySelector('.timestamp a').href='/p/REUSED002/';};
+  </script>
+</body>
+</html>

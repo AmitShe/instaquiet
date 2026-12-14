@@ -1,0 +1,26 @@
+INSTAQUIET FOR IPHONE — QUICK START
+
+This download contains instaquiet.user.js, a Safari userscript, and this guide.
+It is not an iPhone app or a Chrome extension.
+
+1. Install the free Userscripts app from the App Store and open it once:
+   https://apps.apple.com/app/userscripts/id1463298887
+2. In Userscripts, select a local scripts folder, such as
+   On My iPhone/Userscripts in the Files app.
+3. In Files, unzip InstaQuiet-iPhone.zip. Move instaquiet.user.js into the
+   selected scripts folder. Keep the .user.js file extension.
+4. In iPhone Settings, go to Apps > Safari > Extensions > Userscripts.
+   Enable Userscripts and allow access to instagram.com. Older iOS versions
+   may show Safari directly in Settings.
+5. Open instagram.com in Safari. From Safari's Extensions menu, open
+   Userscripts if needed, then refresh Instagram.
+6. Open the green InstaQuiet button near the lower-left corner to edit the
+   keyword list and save. The current controls are in Hebrew.
+
+The default keywords are Marvel, Avengers, Doomsday, and MCU. Your preferences
+are saved locally by Userscripts. To update, replace this userscript with the
+new version and refresh Instagram; preferences stay in Userscripts storage.
+
+Use the full README for supported pages, limitations, troubleshooting,
+privacy details, desktop setup, and development instructions:
+https://github.com/AmitShe/instaquiet
