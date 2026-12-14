@@ -76,7 +76,9 @@ Alternatively, download [InstaQuiet-Chrome.zip](https://github.com/AmitShe/insta
 
 ## Update or remove
 
-To update on iPhone, download the latest iPhone ZIP, replace the old `instaquiet.user.js` in the Userscripts folder with the new file, then refresh Instagram. Your saved keyword preferences remain in the Userscripts storage. No automatic script update is configured.
+To update on iPhone, download the latest iPhone ZIP, remove the previous InstaQuiet file from the Userscripts folder, put the new `instaquiet.user.js` there, and refresh Instagram. Keep only one InstaQuiet script installed. Your saved keyword preferences remain in the Userscripts storage. No automatic script update is configured.
+
+If you see two filter notices for each post, one in Hebrew and one in English, two copies of InstaQuiet are probably running together. Delete every older or duplicate `.user.js` file with InstaQuiet in its name, install one current copy, and refresh Instagram. Current builds also use a page-level startup guard to prevent duplicate copies of the same build from starting two filters.
 
 To stop filtering temporarily, turn off the script in Userscripts or use its enable control. To remove it, delete `instaquiet.user.js` from the scripts folder and refresh Instagram. On desktop, disable or remove InstaQuiet from the extensions page.
 

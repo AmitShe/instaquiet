@@ -5,7 +5,11 @@ import { mountUI } from './ui.js';
 import { resolveLanguage, t, translateError } from './i18n.js';
 
 (async () => {
-  if (window.top !== window.self || document.getElementById('instaquiet-ui')) return;
+  const documentRoot = document.documentElement;
+  if (window.top !== window.self || !documentRoot || documentRoot.hasAttribute('data-instaquiet-runtime') || document.getElementById('instaquiet-ui')) return;
+  // Reserve the page synchronously before awaiting storage. Multiple installed
+  // copies (or both a userscript and extension) can otherwise race at startup.
+  documentRoot.setAttribute('data-instaquiet-runtime', '');
   const shield = bootstrapShield();
   let filter, ui;
   try {
@@ -29,6 +33,7 @@ import { resolveLanguage, t, translateError } from './i18n.js';
     filter.start();
     shield.finish();
   } catch (error) {
+    documentRoot.removeAttribute('data-instaquiet-runtime');
     shield.finish();
     filter?.stop(); ui?.destroy();
     console.error('[InstaQuiet] Initialization failed:', error);

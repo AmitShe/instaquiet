@@ -2,7 +2,7 @@
 
 Validated on 2026-12-13.
 
-These core and browser results cover version 0.1.0. Version 0.2.0 adds a Hebrew/English interface selector; the browser suite has not been rerun for that UI change.
+These core and browser results cover version 0.1.0. Versions 0.2.0 and 0.2.1 added the Hebrew/English interface and a page-level duplicate-startup guard; the browser suite has not been rerun for these UI and startup changes.
 
 - Build: `npm run build` — passed.
 - Core behavior: `npm test` — 8 passed, 0 failed.

@@ -757,7 +757,9 @@ ${t(language, "videosPaused")}: ${stats.pausedVideos}`;
 
   // src/main.js
   (async () => {
-    if (window.top !== window.self || document.getElementById("instaquiet-ui")) return;
+    const documentRoot = document.documentElement;
+    if (window.top !== window.self || !documentRoot || documentRoot.hasAttribute("data-instaquiet-runtime") || document.getElementById("instaquiet-ui")) return;
+    documentRoot.setAttribute("data-instaquiet-runtime", "");
     const shield = bootstrapShield();
     let filter, ui;
     try {
@@ -781,6 +783,7 @@ ${t(language, "videosPaused")}: ${stats.pausedVideos}`;
       filter.start();
       shield.finish();
     } catch (error) {
+      documentRoot.removeAttribute("data-instaquiet-runtime");
       shield.finish();
       filter?.stop();
       ui?.destroy();

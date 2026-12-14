@@ -7,8 +7,9 @@ It is not an iPhone app or a Chrome extension.
    https://apps.apple.com/app/userscripts/id1463298887
 2. In Userscripts, select a local scripts folder, such as
    On My iPhone/Userscripts in the Files app.
-3. In Files, unzip InstaQuiet-iPhone.zip. Move instaquiet.user.js into the
-   selected scripts folder. Keep the .user.js file extension.
+3. In Files, unzip InstaQuiet-iPhone.zip. Remove any older or duplicate
+   InstaQuiet .user.js files from the selected scripts folder, then move this
+   instaquiet.user.js there. Keep just one copy and keep the .user.js suffix.
 4. In iPhone Settings, go to Apps > Safari > Extensions > Userscripts.
    Enable Userscripts and allow access to instagram.com. Older iOS versions
    may show Safari directly in Settings.
