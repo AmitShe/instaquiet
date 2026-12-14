@@ -31,7 +31,24 @@ For official details on the host app and iPhone extensions, see the [Userscripts
 
 ## Examples
 
-Screenshots and before/after examples will be added here later.
+The screenshots keep the example post in focus and blur the surrounding Instagram and Safari interface.
+
+<table>
+  <tr>
+    <th>Filtered post</th>
+    <th>Unfiltered post</th>
+  </tr>
+  <tr>
+    <td><img src="docs/images/filtered-post-focus.png" alt="A filtered Instagram post with the InstaQuiet notice in focus; surrounding feed items and browser controls are blurred" width="320"></td>
+    <td><img src="docs/images/unfiltered-post-focus.png" alt="An unfiltered Instagram post in focus; surrounding browser controls are blurred" width="320"></td>
+  </tr>
+</table>
+
+### Short demo
+
+The supplied screen recording is shown here as a small, silent, looping GIF for quick viewing.
+
+<p align="center"><img src="docs/images/instaquiet-demo.gif" alt="Silent looping screen recording demonstrating InstaQuiet on Instagram" width="320"></p>
 
 ## What it filters
 
