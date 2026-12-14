@@ -31,39 +31,24 @@ For official details on the host app and iPhone extensions, see the [Userscripts
 
 ## Examples
 
-These screenshots show the current English interface running on a local demo feed with synthetic artwork and captions.
+Before and after, cropped from the supplied Instagram comparison image. The filtered view uses an English notice and a **Show anyway** button over the blurred post.
 
 <table>
   <tr>
     <th>Before filtering</th>
-    <th>Blur with a notice</th>
+    <th>After filtering</th>
   </tr>
   <tr>
-    <td><img src="docs/images/unfiltered-post-focus.png" alt="English demo feed with an unfiltered film post" width="320"></td>
-    <td><img src="docs/images/filtered-post-focus.png" alt="The same post blurred with one centered Post hidden notice and Show anyway button" width="320"></td>
-  </tr>
-  <tr>
-    <th>Hide with a reveal button</th>
-    <th>Choose the filtering mode</th>
-  </tr>
-  <tr>
-    <td><img src="docs/images/hidden-post-english.png" alt="English hide mode replaces the matching post with a single reveal notice" width="320"></td>
-    <td><img src="docs/images/filter-modes-english.png" alt="English settings for blur with a notice, whole word matching, and import and export" width="320"></td>
+    <td><img src="docs/images/unfiltered-post-focus.png" alt="Instagram film post before filtering" width="320"></td>
+    <td><img src="docs/images/filtered-post-focus.png" alt="The same Instagram post blurred with the English Post hidden notice and Show anyway button" width="320"></td>
   </tr>
 </table>
 
-<details>
-  <summary>Interface language and keyword settings</summary>
-  <p><img src="docs/images/settings-english.png" alt="English interface language selected, with the keyword list and filtering controls" width="320"></p>
-</details>
+### Before/after loop
 
-### Short demo
+This GIF alternates between the two screenshots above.
 
-This silent loop cycles through the unfiltered post, blur mode, and hide mode using screenshots captured from the current userscript.
-
-<p align="center"><img src="docs/images/instaquiet-demo.gif" alt="English demo loop showing an unfiltered post, a centered notice over the blurred post, and hide mode" width="320"></p>
-
-To regenerate the screenshots locally, run `npm run build` followed by `node scripts/capture-docs.mjs` with desktop Chrome installed.
+<p align="center"><img src="docs/images/instaquiet-demo.gif" alt="Before and after comparison of the Instagram post with an English blur notice" width="320"></p>
 
 ## What it filters
 
