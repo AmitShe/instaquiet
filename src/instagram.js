@@ -1,10 +1,10 @@
-import { findMatch, normalizeText } from './core.js';
+import { findMatch, normalizeText, VERSION } from './core.js';
 import { resolveLanguage, t } from './i18n.js';
 
 const OWNER_RESERVED = new Set(['p', 'reel', 'reels', 'explore', 'direct', 'accounts', 'stories', 'about', 'legal']);
 const CARD_SELECTOR = 'article, [role="article"]';
 const SCOPE_SELECTOR = 'main, [role="main"], [role="dialog"]';
-const OWN_SELECTOR = '[data-iq-owned]';
+const OWN_SELECTOR = '[data-iq-owned]:not([data-iq-owned="managed-post"])';
 
 export function pageSupported(path = location.pathname) {
   return path === '/' || /^\/(?:p|reel)\/[^/]+\/?$/.test(path);
@@ -160,6 +160,7 @@ html[data-iq-shield] :is(main,[role="main"],[role="dialog"]) :is(article,[role="
 export function bootstrapShield(doc = document) {
   const style = doc.createElement('style');
   style.dataset.iqOwned = 'style';
+  style.dataset.iqBuild = VERSION;
   style.textContent = CSS;
   (doc.head ?? doc.documentElement)?.append(style);
   doc.documentElement?.setAttribute('data-iq-boot', '');
@@ -177,6 +178,7 @@ export function createInstagramFilter({ doc = document, getSettings, onChange = 
   let stats = { supported: true, posts: 0, captions: 0, blocked: 0, revealed: 0, waiting: 0, pausedVideos: 0 };
 
   function clearState(card, record) {
+    if (record) record.state = null;
     card.removeAttribute('data-iq-state');
     if (record?.placeholder) record.placeholder.remove();
     if (record?.overlay) record.overlay.remove();
@@ -187,6 +189,7 @@ export function createInstagramFilter({ doc = document, getSettings, onChange = 
     if (!record.placeholder?.isConnected) {
       const placeholder = doc.createElement('div');
       placeholder.dataset.iqOwned = 'placeholder';
+      placeholder.dataset.iqBuild = VERSION;
       placeholder.dataset.iqPlaceholder = '';
       const text = doc.createElement('span');
       text.dataset.iqPlaceholderText = '';
@@ -213,6 +216,7 @@ export function createInstagramFilter({ doc = document, getSettings, onChange = 
     if (!record.overlay?.isConnected) {
       const overlay = doc.createElement('div');
       overlay.dataset.iqOwned = 'overlay';
+      overlay.dataset.iqBuild = VERSION;
       overlay.dataset.iqBlurOverlay = '';
       overlay.setAttribute('role', 'group');
       const icon = doc.createElement('span');
@@ -257,12 +261,16 @@ export function createInstagramFilter({ doc = document, getSettings, onChange = 
       if (!current.has(card)) {
         clearState(card, record);
         card.removeAttribute('data-iq-reviewed');
+        card.removeAttribute('data-iq-owned');
         records.delete(card);
       }
     }
     const next = { supported, posts: cards.length, captions: 0, blocked: 0, revealed: 0, waiting: 0, pausedVideos };
     let needsLateScan = false;
     for (const card of cards) {
+      // Legacy builds skip app-owned nodes. Claim only recognized post cards
+      // so an installed older build cannot add a second notice or re-hide them.
+      card.dataset.iqOwned = 'managed-post';
       const caption = readCaption(card);
       const id = identity(card, caption);
       let record = records.get(card);
@@ -284,6 +292,7 @@ export function createInstagramFilter({ doc = document, getSettings, onChange = 
         continue;
       }
       next.blocked++;
+      record.state = settings.mode;
       card.setAttribute('data-iq-state', settings.mode);
       for (const video of card.querySelectorAll('video')) {
         if (!video.paused) { video.pause(); pausedVideos++; }
@@ -317,6 +326,10 @@ export function createInstagramFilter({ doc = document, getSettings, onChange = 
     start() {
       observer = new MutationObserver(changes => {
         const meaningful = changes.some(change => {
+          if (change.attributeName === 'data-iq-state') {
+            const record = records.get(change.target);
+            return !!record && (change.target.getAttribute('data-iq-state') ?? null) !== (record.state ?? null);
+          }
           if (change.target.parentElement?.closest(OWN_SELECTOR) || change.target.closest?.(OWN_SELECTOR)) return false;
           if (change.type !== 'childList') return true;
           const nodes = [...change.addedNodes, ...change.removedNodes];
@@ -324,7 +337,7 @@ export function createInstagramFilter({ doc = document, getSettings, onChange = 
         });
         if (meaningful) schedule();
       });
-      observer.observe(doc.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['href', 'src', 'role', 'aria-label'] });
+      observer.observe(doc.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['href', 'src', 'role', 'aria-label', 'data-iq-state'] });
       routeTimer = setInterval(() => {
         if (path !== doc.location.pathname) schedule();
         // Keep controls next to their cards if Instagram moves a card in the DOM.
@@ -346,7 +359,7 @@ export function createInstagramFilter({ doc = document, getSettings, onChange = 
       cancelAnimationFrame(frame);
       clearTimeout(lateTimer);
       clearInterval(routeTimer);
-      for (const [card, record] of records) { clearState(card, record); card.removeAttribute('data-iq-reviewed'); }
+      for (const [card, record] of records) { clearState(card, record); card.removeAttribute('data-iq-reviewed'); card.removeAttribute('data-iq-owned'); }
       records.clear();
       doc.documentElement?.removeAttribute('data-iq-shield');
     },

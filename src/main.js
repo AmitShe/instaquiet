@@ -1,4 +1,4 @@
-import { normalizeSettings } from './core.js';
+import { normalizeSettings, VERSION } from './core.js';
 import { bootstrapShield, createInstagramFilter } from './instagram.js';
 import { createStorage } from './storage.js';
 import { mountUI } from './ui.js';
@@ -6,16 +6,31 @@ import { resolveLanguage, t, translateError } from './i18n.js';
 
 (async () => {
   const documentRoot = document.documentElement;
-  if (window.top !== window.self || !documentRoot || documentRoot.hasAttribute('data-instaquiet-runtime') || document.getElementById('instaquiet-ui')) return;
+  if (window.top !== window.self || !documentRoot) return;
+  const running = documentRoot.getAttribute('data-instaquiet-runtime');
+  if (running && running.localeCompare(VERSION, undefined, { numeric: true }) >= 0) return;
+  document.dispatchEvent(new Event('instaquiet-stop'));
+  document.querySelectorAll('[data-iq-owned="ui"], [data-iq-owned="style"], [data-iq-owned="placeholder"], [data-iq-owned="overlay"], [data-iq-owned="error"]').forEach(node => node.remove());
   // Reserve the page synchronously before awaiting storage. Multiple installed
   // copies (or both a userscript and extension) can otherwise race at startup.
-  documentRoot.setAttribute('data-instaquiet-runtime', '');
+  documentRoot.setAttribute('data-instaquiet-runtime', VERSION);
+  let cancelled = false;
+  const stop = () => { cancelled = true; legacyObserver.disconnect(); filter?.stop(); ui?.destroy(); shield.finish(); shield.style.remove(); };
+  document.addEventListener('instaquiet-stop', stop, { once: true });
   const shield = bootstrapShield();
+  const cleanupLegacy = () => document.querySelectorAll('[data-iq-owned="ui"], [data-iq-owned="style"], [data-iq-owned="placeholder"], [data-iq-owned="overlay"]').forEach(node => {
+    if (node.dataset.iqBuild !== VERSION) node.remove();
+  });
+  const legacyObserver = new MutationObserver(cleanupLegacy);
+  legacyObserver.observe(documentRoot, { childList: true, subtree: true });
   let filter, ui;
   try {
     const storage = createStorage();
     let settings = normalizeSettings(await storage.load());
     if (!document.body) await new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true }));
+    if (cancelled) return;
+    // A legacy build may have completed its asynchronous startup meanwhile.
+    document.querySelectorAll('[data-iq-owned="ui"], [data-iq-owned="style"], [data-iq-owned="placeholder"], [data-iq-owned="overlay"]').forEach(node => { if (node !== shield.style) node.remove(); });
     if (!shield.style.isConnected) (document.head ?? document.documentElement).append(shield.style);
     filter = createInstagramFilter({ getSettings: () => settings, onChange: stats => ui?.update(stats) });
     ui = mountUI({
@@ -33,6 +48,7 @@ import { resolveLanguage, t, translateError } from './i18n.js';
     filter.start();
     shield.finish();
   } catch (error) {
+    legacyObserver.disconnect();
     documentRoot.removeAttribute('data-instaquiet-runtime');
     shield.finish();
     filter?.stop(); ui?.destroy();

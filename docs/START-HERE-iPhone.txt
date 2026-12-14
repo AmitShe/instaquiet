@@ -16,7 +16,7 @@ It is not an iPhone app or a Chrome extension.
 5. Open instagram.com in Safari. From Safari's Extensions menu, open
    Userscripts if needed, then refresh Instagram.
 6. Open the green InstaQuiet button near the lower-left corner to edit the
-   keyword list and save. The current controls are in Hebrew.
+   keyword list and save. Choose English or Hebrew in the interface language setting.
 
 The default keywords are Marvel, Avengers, Doomsday, and MCU. Your preferences
 are saved locally by Userscripts. To update, replace this userscript with the

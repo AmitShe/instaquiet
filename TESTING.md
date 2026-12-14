@@ -1,13 +1,12 @@
-# Validation — InstaQuiet 0.1.0
+# Validation — InstaQuiet 0.3.1
 
-Validated on 2026-12-13.
-
-These core and browser results cover version 0.1.0. Versions 0.2.0 and 0.2.1 added the Hebrew/English interface and a page-level duplicate-startup guard. Version 0.3.0 changes blur mode to keep its reveal notice sharp above blurred post content; the browser suite has not been rerun for these later changes.
+Validated on 2026-12-14.
 
 - Build: `npm run build` — passed.
 - Core behavior: `npm test` — 8 passed, 0 failed.
 - Chrome, mobile viewport 390 × 844: `node tests/browser.mjs` — 14 scenarios passed, 0 failed.
 - Playwright WebKit 27.2, mobile viewport 390 × 844: `INSTAQUIET_ENGINE=webkit PLAYWRIGHT_BROWSERS_PATH=/private/tmp/instaquiet-browsers node tests/browser.mjs` — 14 scenarios passed, 0 failed.
+- Compatibility regression: `node tests/compatibility.mjs` — Chrome and WebKit each passed 9 legacy-version/startup-order cases, including delayed settings load and repeated injection of the current script. Checks assert one notice centered in the blurred post, a working reveal button, and switching between cover and blur without extra notices. Requires this repository's Git history.
 - Both browser runs asserted no page JavaScript errors and no requests outside the local fixture server.
 
 ## Behaviors exercised

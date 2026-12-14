@@ -219,7 +219,7 @@ try {
     await waitState(page, 'safe-hebrew', 'cover');
     await openPanel(page);
     await page.locator('#instaquiet-ui').locator('summary').click();
-    assert.match(await page.locator('#instaquiet-ui').locator('.diagnostics').textContent(), /Storage: Userscripts/);
+    assert.match(await page.locator('#instaquiet-ui').locator('.diagnostics').textContent(), /(?:Storage|אחסון): Userscripts/);
   });
 
   await scenario('unreadable captions are not confused with image text; malformed imports do not overwrite settings', async page => {

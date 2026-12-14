@@ -1,5 +1,6 @@
 import { build } from 'esbuild';
 import { mkdir, writeFile, copyFile } from 'node:fs/promises';
+import { VERSION } from '../src/core.js';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -8,7 +9,7 @@ const bundle = out.outputFiles[0].text;
 const metadata = `// ==UserScript==
 // @name         InstaQuiet — מסנן הפיד
 // @namespace    instaquiet.local
-// @version      0.1.0
+// @version      ${VERSION}
 // @description  הסתרת פוסטים שלמים באינסטגרם לפי מילים בתיאור. עיבוד מקומי בלבד.
 // @match        https://www.instagram.com/*
 // @match        https://instagram.com/*
@@ -23,7 +24,7 @@ await mkdir(root + 'dist/webextension', { recursive: true });
 await writeFile(root + 'dist/instaquiet.user.js', metadata + bundle);
 await writeFile(root + 'dist/webextension/content.js', bundle);
 await writeFile(root + 'dist/webextension/manifest.json', JSON.stringify({
-  manifest_version: 3, name: 'InstaQuiet — מסנן הפיד', version: '0.1.0',
+  manifest_version: 3, name: 'InstaQuiet — מסנן הפיד', version: VERSION,
   description: 'סינון פוסטים שלמים באינסטגרם לפי התיאור. המידע נשאר במכשיר.',
   permissions: ['storage'],
   host_permissions: ['https://www.instagram.com/*', 'https://instagram.com/*'],

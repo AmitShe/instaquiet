@@ -14,6 +14,7 @@ const CSS = `
 export function mountUI({ getSettings, onSave, getStats, storageKind }) {
   const host = document.createElement('div');
   host.dataset.iqOwned = 'ui';
+  host.dataset.iqBuild = VERSION;
   host.id = 'instaquiet-ui';
   const root = host.attachShadow({ mode: 'open' });
   root.innerHTML = `<style>${CSS}</style>

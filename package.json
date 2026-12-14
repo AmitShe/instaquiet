@@ -1,6 +1,6 @@
 {
   "name": "instaquiet",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": false,
   "type": "module",
   "description": "A local Instagram caption filter for Safari on iPhone.",
