@@ -39,16 +39,10 @@ Before and after, cropped from the supplied Instagram comparison image. The filt
     <th>After filtering</th>
   </tr>
   <tr>
-    <td><img src="docs/images/unfiltered-post-focus.png" alt="Instagram film post before filtering" width="320"></td>
-    <td><img src="docs/images/filtered-post-focus.png" alt="The same Instagram post blurred with the English Post hidden notice and Show anyway button" width="320"></td>
+    <td><img src="docs/images/instagram-before-f38d5142.png" alt="Instagram film post before filtering" width="320"></td>
+    <td><img src="docs/images/instagram-after-8d7626a7.png" alt="The same Instagram post blurred with the English Post hidden notice and Show anyway button" width="320"></td>
   </tr>
 </table>
-
-### Before/after loop
-
-This GIF alternates between the two screenshots above.
-
-<p align="center"><img src="docs/images/instaquiet-demo.gif" alt="Before and after comparison of the Instagram post with an English blur notice" width="320"></p>
 
 ## What it filters
 
