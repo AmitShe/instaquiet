@@ -2,7 +2,7 @@
 
 Validated on 2026-12-13.
 
-These core and browser results cover version 0.1.0. Versions 0.2.0 and 0.2.1 added the Hebrew/English interface and a page-level duplicate-startup guard; the browser suite has not been rerun for these UI and startup changes.
+These core and browser results cover version 0.1.0. Versions 0.2.0 and 0.2.1 added the Hebrew/English interface and a page-level duplicate-startup guard. Version 0.3.0 changes blur mode to keep its reveal notice sharp above blurred post content; the browser suite has not been rerun for these later changes.
 
 - Build: `npm run build` — passed.
 - Core behavior: `npm test` — 8 passed, 0 failed.

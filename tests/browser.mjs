@@ -98,7 +98,7 @@ try {
     assert.equal(await page.getByLabel('מה להוציא מהפיד?').inputValue(), 'גינה');
   });
 
-  await scenario('disable restores all cards, remove mode leaves no placeholders, and blur applies to the whole card', async page => {
+  await scenario('disable restores cards, remove leaves no placeholder, and blur shows a sharp overlay over blurred post content', async page => {
     await openPanel(page);
     await page.getByRole('switch', { name: 'הסינון פעיל' }).uncheck();
     await save(page);
@@ -117,8 +117,10 @@ try {
     await save(page);
     await closePanel(page);
     await waitState(page, 'blocked-post', 'blur');
-    assert.equal(await page.locator('#blocked-post').evaluate(el => getComputedStyle(el).filter), 'blur(20px)');
-    assert.equal(await page.locator('#blocked-post').evaluate(el => getComputedStyle(el).pointerEvents), 'none');
+    assert.equal(await page.locator('#blocked-post header').evaluate(el => getComputedStyle(el).filter), 'blur(18px)');
+    assert.equal(await page.locator('#blocked-post header').evaluate(el => getComputedStyle(el).pointerEvents), 'none');
+    assert.equal(await page.locator('#blocked-post [data-iq-blur-overlay]').isVisible(), true);
+    assert.equal(await page.locator('#blocked-post [data-iq-blur-overlay]').evaluate(el => getComputedStyle(el).filter), 'none');
   });
 
   await scenario('imports the reported Mutable settings and trims spaces before matching', async page => {

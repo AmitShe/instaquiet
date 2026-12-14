@@ -145,7 +145,14 @@ const CSS = `
 html[data-iq-boot] :is(main,[role="main"],[role="dialog"]) :is(article,[role="article"]) {visibility:hidden!important}
 html[data-iq-shield] :is(main,[role="main"],[role="dialog"]) :is(article,[role="article"]):not([data-iq-reviewed]) {visibility:hidden!important}
 [data-iq-state="cover"],[data-iq-state="remove"]{display:none!important}
-[data-iq-state="blur"]{filter:blur(20px)!important;pointer-events:none!important;user-select:none!important}
+[data-iq-state="blur"]{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+[data-iq-state="blur"]>:not([data-iq-blur-overlay]){filter:blur(18px)!important;pointer-events:none!important;user-select:none!important}
+[data-iq-blur-overlay]{position:absolute!important;z-index:2147483644!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%)!important;width:min(calc(100% - 32px),420px)!important;box-sizing:border-box!important;display:grid!important;grid-template-columns:50px minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;align-items:center!important;column-gap:14px!important;row-gap:5px!important;padding:16px!important;border:1px solid #329a62!important;border-radius:24px!important;background:#07301ff0!important;backdrop-filter:blur(8px)!important;box-shadow:0 8px 30px #0007!important;color:#f1fff5!important;text-align:start!important;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+[data-iq-blur-icon]{grid-column:1!important;grid-row:1/3!important;width:50px!important;height:50px!important;display:grid!important;place-items:center!important;border-radius:50%!important;background:#087c40!important;color:white!important}
+[data-iq-blur-icon] svg{width:27px!important;height:27px!important}
+[data-iq-blur-title]{grid-column:2!important;grid-row:1!important;font-size:18px!important;font-weight:750!important}
+[data-iq-blur-message]{grid-column:2!important;grid-row:2!important;font-size:14px!important;opacity:.92!important}
+[data-iq-blur-overlay] button{grid-column:1/3!important;grid-row:3!important;justify-self:center!important;min-width:165px!important;max-width:100%!important;margin-top:8px!important;padding:8px 20px!important;border:1px solid #8fdbad!important;border-radius:100px!important;background:#0a3525!important;color:#f4fff7!important;font:inherit!important;cursor:pointer!important;white-space:nowrap!important}
 [data-iq-placeholder]{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:10px auto!important;padding:18px!important;max-width:630px!important;min-height:86px!important;background:#102325!important;border:1px solid #2e5655!important;border-radius:16px!important;color:#e6f7ee!important;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
 [data-iq-placeholder] button{font:inherit!important;color:#b8f5c8!important;background:#203e3d!important;border:1px solid #3b6662!important;border-radius:10px!important;padding:9px 13px!important;cursor:pointer!important;white-space:nowrap!important}
 `;
@@ -172,7 +179,8 @@ export function createInstagramFilter({ doc = document, getSettings, onChange = 
   function clearState(card, record) {
     card.removeAttribute('data-iq-state');
     if (record?.placeholder) record.placeholder.remove();
-    if (record) record.placeholder = null;
+    if (record?.overlay) record.overlay.remove();
+    if (record) { record.placeholder = null; record.overlay = null; }
   }
 
   function placeholderFor(card, record, settings) {
@@ -201,6 +209,41 @@ export function createInstagramFilter({ doc = document, getSettings, onChange = 
     record.placeholder.querySelector('[data-iq-reveal]').textContent = t(language, 'reveal');
   }
 
+  function blurOverlayFor(card, record, settings) {
+    if (!record.overlay?.isConnected) {
+      const overlay = doc.createElement('div');
+      overlay.dataset.iqOwned = 'overlay';
+      overlay.dataset.iqBlurOverlay = '';
+      overlay.setAttribute('role', 'group');
+      const icon = doc.createElement('span');
+      icon.dataset.iqBlurIcon = '';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M3 3 21 21M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A11.8 11.8 0 0 1 12 5c5.2 0 8.6 4.7 9.5 6-.4.6-1.3 1.9-2.8 3.1M6.2 6.2C3.8 7.7 2.5 10 2.5 11c.9 1.3 4.3 6 9.5 6 1 0 2-.2 2.9-.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      const title = doc.createElement('strong');
+      title.dataset.iqBlurTitle = '';
+      const message = doc.createElement('span');
+      message.dataset.iqBlurMessage = '';
+      const reveal = doc.createElement('button');
+      reveal.type = 'button';
+      reveal.dataset.iqReveal = '';
+      reveal.addEventListener('click', () => {
+        record.revealed = true;
+        clearState(card, record);
+        scan();
+      });
+      overlay.append(icon, title, message, reveal);
+      card.append(overlay);
+      record.overlay = overlay;
+    }
+    const language = resolveLanguage(settings.language, doc.documentElement?.lang, doc.defaultView?.navigator.language);
+    record.overlay.lang = language;
+    record.overlay.dir = language === 'he' ? 'rtl' : 'ltr';
+    record.overlay.setAttribute('aria-label', t(language, 'mutedPost'));
+    record.overlay.querySelector('[data-iq-blur-title]').textContent = t(language, 'blurTitle');
+    record.overlay.querySelector('[data-iq-blur-message]').textContent = t(language, 'blurMessage');
+    record.overlay.querySelector('[data-iq-reveal]').textContent = t(language, 'reveal');
+  }
+
   function scan() {
     if (stopped) return;
     const settings = getSettings();
@@ -225,7 +268,7 @@ export function createInstagramFilter({ doc = document, getSettings, onChange = 
       let record = records.get(card);
       if (!record || record.id !== id) {
         clearState(card, record);
-        record = { id, revealed: false, firstSeen: Date.now(), placeholder: null };
+        record = { id, revealed: false, firstSeen: Date.now(), placeholder: null, overlay: null };
         records.set(card, record);
       }
       if (caption) next.captions++;
@@ -247,8 +290,18 @@ export function createInstagramFilter({ doc = document, getSettings, onChange = 
       }
       if (settings.mode === 'remove') {
         if (record.placeholder) record.placeholder.remove();
+        if (record.overlay) record.overlay.remove();
         record.placeholder = null;
-      } else placeholderFor(card, record, settings);
+        record.overlay = null;
+      } else if (settings.mode === 'blur') {
+        if (record.placeholder) record.placeholder.remove();
+        record.placeholder = null;
+        blurOverlayFor(card, record, settings);
+      } else {
+        if (record.overlay) record.overlay.remove();
+        record.overlay = null;
+        placeholderFor(card, record, settings);
+      }
     }
     next.pausedVideos = pausedVideos;
     if (JSON.stringify(stats) !== JSON.stringify(next)) { stats = next; onChange({ ...stats }); }

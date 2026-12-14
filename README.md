@@ -25,7 +25,7 @@ For official details on the host app and iPhone extensions, see the [Userscripts
 - Add one phrase per entry. Matching is case-insensitive literal text by default; for example, `Marvel` also matches `#marvel`.
 - Leading and trailing spaces are trimmed automatically. Phrases can be in English or Hebrew.
 - Use the whole-word option when a phrase should not match as part of a longer word.
-- Choose whether matched posts are covered with a reveal button, blurred, or removed from the feed. Reveal is temporary; the filter remains configured.
+- Choose whether matched posts are hidden behind a reveal button, blurred under an in-post notice and reveal button, or removed from the feed. Reveal is temporary; the filter remains configured.
 - Export a JSON backup before making large changes. InstaQuiet can import its own JSON format and the keyword groups exported by Mutable.
 - The diagnostics panel reports how many posts and captions were detected and how many posts were filtered. When you change settings in another already-open tab, refresh that tab to load the updated list.
 
